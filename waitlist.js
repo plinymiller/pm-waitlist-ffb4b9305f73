@@ -7,25 +7,23 @@
   if (!form) return;
 
   var submitBtn = document.getElementById("submit-btn");
-  var invite = document.getElementById("invite");
-  var signupTitle = document.getElementById("signup-title");
-  var signup = document.getElementById("signup");
+  var formTitle = document.getElementById("form-title");
   var successPanel = document.getElementById("success-panel");
   var successText = document.getElementById("success-text");
   var successTitle = document.getElementById("success-title");
   var errorPanel = document.getElementById("error-panel");
   var errorMail = document.getElementById("error-mail");
+  var signupPanel = document.getElementById("signup-panel");
   var loadedAt = Date.now();
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var LEVEL_OK = { starting: 1, "2.0-2.9": 1, "3.0-3.9": 1, "4.0-4.9": 1, "5.0-plus": 1, unsure: 1 };
+  var AREA_OK = { dc: 1, md: 1, nova: 1, other: 1 };
   var SOURCE_OK = {
-    "Reddit": 1,
-    "Facebook group": 1,
-    WhatsApp: 1,
-    Instagram: 1,
-    TeamReach: 1,
-    Friend: 1,
-    Other: 1
+    reddit: 1, facebook: 1, whatsapp: 1, instagram: 1,
+    teamreach: 1, meetup: 1, friend: 1, flyer: 1, other: 1
   };
+  var PLAY_OK = { singles: 1, doubles: 1, mixed: 1 };
+  var PLAY_ORDER = ["singles", "doubles", "mixed"];
 
   if (errorMail) {
     errorMail.href = "mailto:" + fallback;
@@ -35,12 +33,22 @@
   var fields = {
     email: { el: document.getElementById("email") },
     level: { el: document.getElementById("level") },
+    area: { el: document.getElementById("area") },
     neighborhood: { el: document.getElementById("neighborhood") },
     source: { el: document.getElementById("source") }
   };
 
   function wrap(id) { return document.getElementById("field-" + id); }
   function val(id) { return fields[id].el.value.trim(); }
+
+  function playValues() {
+    var picked = [];
+    PLAY_ORDER.forEach(function (v) {
+      var box = form.querySelector('input[name="play"][value="' + v + '"]');
+      if (box && box.checked && PLAY_OK[v]) picked.push(v);
+    });
+    return picked;
+  }
 
   function setError(id, text) {
     var w = wrap(id), e = document.getElementById("error-" + id);
@@ -65,6 +73,10 @@
     var email = val("email");
     if (!email) bad("email", "Please enter your email address.");
     else if (!EMAIL_RE.test(email)) bad("email", "That email address does not look right. Please check it.");
+    var level = val("level");
+    if (level && !LEVEL_OK[level]) bad("level", "Please choose one of the options, or leave this blank.");
+    var area = val("area");
+    if (area && !AREA_OK[area]) bad("area", "Please choose one of the options, or leave this blank.");
     var source = val("source");
     if (source && !SOURCE_OK[source]) bad("source", "Please choose one of the options, or leave this blank.");
     if (first) { first.focus(); return false; }
@@ -72,11 +84,9 @@
   }
 
   Object.keys(fields).forEach(function (id) {
-    var ev = id === "source" ? "change" : "input";
+    var ev = fields[id].el.tagName === "SELECT" ? "change" : "input";
     fields[id].el.addEventListener(ev, function () {
-      if (wrap(id).classList.contains("is-invalid") && (id === "email" ? val("email") : true)) {
-        clearError(id);
-      }
+      if (wrap(id) && wrap(id).classList.contains("is-invalid")) clearError(id);
     });
   });
 
@@ -87,11 +97,10 @@
 
   function showSuccess() {
     form.hidden = true;
-    if (invite) invite.hidden = true;
-    if (signupTitle) signupTitle.hidden = true;
-    if (signup && successTitle) signup.setAttribute("aria-labelledby", "success-title");
+    if (formTitle) formTitle.hidden = true;
+    if (signupPanel && successTitle) signupPanel.setAttribute("aria-labelledby", "success-title");
     errorPanel.hidden = true;
-    successText.textContent = "We will email you at " + val("email") + " when PMatch opens in the DC area.";
+    successText.textContent = "We will email you at " + val("email") + " when pmatch opens in the DC area.";
     successPanel.hidden = false;
     successTitle.focus();
   }
@@ -105,7 +114,9 @@
     var p = new URLSearchParams();
     p.set("email", val("email"));
     p.set("level", val("level"));
+    p.set("area", val("area"));
     p.set("neighborhood", val("neighborhood"));
+    p.set("play", playValues().join(","));
     p.set("source", val("source"));
     p.set("_honey", document.getElementById("website").value);
     p.set("_elapsed_ms", String(Date.now() - loadedAt));
