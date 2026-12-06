@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pmatch | Join the DC waitlist</title>
+<meta name="description" content="PMatch is starting in the DC area. Join the waitlist and we will email you when it opens in 2027.">
+<meta name="theme-color" content="#12202B">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/favicon.ico" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="pmatch">
+<meta property="og:title" content="pmatch | Join the DC waitlist">
+<meta property="og:description" content="PMatch is starting in the DC area. Join the waitlist and we will email you when it opens in 2027.">
+<meta property="og:image" content="https://plinymiller.github.io/pm-waitlist-ffb4b9305f73/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="pmatch logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="pmatch | Join the DC waitlist">
+<meta name="twitter:description" content="PMatch is starting in the DC area. Join the waitlist and we will email you when it opens in 2027.">
+<meta name="twitter:image" content="https://plinymiller.github.io/pm-waitlist-ffb4b9305f73/assets/og-image.png">
+<link rel="preload" href="assets/fonts/Outfit-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+<!-- Preview only: config.js has an empty endpoint, so a submit shows the confirmation and does not send data. This is not the live pmatch.net site. -->
+</head>
+<body>
+<a class="skip" href="#signup">Skip to the waitlist form</a>
+
+<main class="stage">
+  <img class="logo" src="assets/pmatch-logo-dark.svg" alt="pmatch" width="541" height="175">
+  <h1>Coming soon!</h1>
+  <p class="year">Coming in 2027.</p>
+  <p class="lede">Your verified level. A trusted partner to hit with.</p>
+
+  <section class="signup" aria-labelledby="signup-title" id="signup">
+    <h2 id="signup-title">Join the DC waitlist</h2>
+    <p class="invite" id="invite">PMatch is starting in the DC area. Leave your email and we will tell you when it opens.</p>
+
+    <noscript>
+      <p class="noscript">JavaScript is off in your browser, so this form cannot be sent. Email <a href="mailto:info@pmatch.net">info@pmatch.net</a> and we will add you.</p>
+    </noscript>
+
+    <div id="success-panel" class="confirm" hidden aria-live="polite">
+      <h2 id="success-title" tabindex="-1">You're on the list.</h2>
+      <p id="success-text"></p>
+      <p class="confirm-note">Questions? Write to <a href="mailto:info@pmatch.net">info@pmatch.net</a>.</p>
+    </div>
+
+    <div id="error-panel" class="alert" hidden tabindex="-1">
+      <p>Something went wrong and your sign-up was not saved. You can try again, or email <a id="error-mail" href="mailto:info@pmatch.net">info@pmatch.net</a> and we will add you.</p>
+    </div>
+
+    <form id="waitlist-form" action="" method="post" novalidate>
+      <div class="field" id="field-email">
+        <label for="email">Email <span class="req">(required)</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-required="true" aria-describedby="error-email" spellcheck="false">
+        <p class="field-error" id="error-email" role="alert"></p>
+      </div>
+
+      <div class="field" id="field-level">
+        <label for="level">Your level</label>
+        <input id="level" name="level" type="text" maxlength="80" autocomplete="off" aria-describedby="level-hint error-level">
+        <p class="hint" id="level-hint">Self-rated, or your DUPR or UTR if you know it.</p>
+        <p class="field-error" id="error-level" role="alert"></p>
+      </div>
+
+      <div class="field" id="field-neighborhood">
+        <label for="neighborhood">DC-area neighborhood</label>
+        <input id="neighborhood" name="neighborhood" type="text" maxlength="120" autocomplete="address-level2" placeholder="Shaw, Arlington, Silver Spring" aria-describedby="error-neighborhood">
+        <p class="field-error" id="error-neighborhood" role="alert"></p>
+      </div>
+
+      <div class="field" id="field-source">
+        <label for="source">How did you hear about us?</label>
+        <select id="source" name="source" aria-describedby="error-source">
+          <option value="">Choose one</option>
+          <option value="Reddit">Reddit</option>
+          <option value="Facebook group">Facebook group</option>
+          <option value="WhatsApp">WhatsApp</option>
+          <option value="Instagram">Instagram</option>
+          <option value="TeamReach">TeamReach</option>
+          <option value="Friend">Friend</option>
+          <option value="Other">Other</option>
+        </select>
+        <p class="field-error" id="error-source" role="alert"></p>
+      </div>
+
+      <div class="hp" aria-hidden="true">
+        <label for="website">Company website</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="submit" id="submit-btn">Join the waitlist</button>
+      </div>
+
+      <p class="privacy">We use your email only to tell you when PMatch opens. We never sell it, and you can ask to be removed anytime at <a href="mailto:info@pmatch.net">info@pmatch.net</a>.</p>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <p class="credit">Pliny Miller Design &middot; a <a class="btuff-company" href="https://b-tuff.co/" aria-label="B-Tuff Company"><img src="assets/btuff-wordmark-white.svg" alt="B-Tuff" width="69" height="8"> company</a> &middot; <span class="copy">&copy; 2026 B-Tuff LLC</span></p>
+    <p class="legal">DUPR and UTR are trademarks of their respective owners. pmatch is not affiliated with or endorsed by them.</p>
+  </div>
+</footer>
+<script src="config.js" defer></script>
+<script src="waitlist.js" defer></script>
+</body>
+</html>

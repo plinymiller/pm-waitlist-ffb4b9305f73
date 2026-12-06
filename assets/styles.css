@@ -1,0 +1,265 @@
+@font-face{
+  font-family:Outfit;
+  src:url("fonts/Outfit-var.woff2") format("woff2");
+  font-weight:100 900;
+  font-display:swap;
+}
+:root{
+  --ink:#12202B;
+  --ball:#D5E52A;
+  --shade:#A9B91A;
+  --cream:#F2F5E6;
+  --mute:#A9B4BF;
+  --slate:#1A1D24;
+  --cloud:#E6E8EB;
+  --ice:#5B9EC7;
+  --head:Outfit,ui-sans-serif,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  min-height:100dvh;
+  display:flex;
+  flex-direction:column;
+  font-family:var(--head);
+  font-size:1.125rem;
+  line-height:1.5;
+  color:var(--cream);
+  background:var(--ink);
+}
+.wrap{width:min(100% - 3rem,72rem);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--ball);color:var(--ink);padding:.75rem 1rem;z-index:9;font-weight:600}
+.skip:focus{left:1rem;top:1rem}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--ball);outline-offset:3px;border-radius:2px}
+
+.stage{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  text-align:center;
+  padding:clamp(2rem,6vh,4.5rem) 1.5rem;
+}
+.logo{
+  display:block;
+  width:min(34rem,86vw);
+  height:auto;
+  margin:0;
+}
+h1{
+  margin:clamp(1.5rem,4vh,2.75rem) 0 0;
+  font-size:clamp(2.5rem,6vw,4.25rem);
+  font-weight:650;
+  line-height:1;
+  letter-spacing:-.03em;
+  color:var(--ball);
+}
+.year{
+  margin:.85rem 0 0;
+  font-size:clamp(1.125rem,2vw,1.375rem);
+  font-weight:500;
+  letter-spacing:.04em;
+  color:var(--cream);
+}
+.lede{
+  margin:1.15rem 0 0;
+  max-width:22rem;
+  font-size:clamp(1.0625rem,1.6vw,1.25rem);
+  font-weight:400;
+  color:var(--mute);
+  text-wrap:pretty;
+}
+p{margin:0}
+
+.foot{
+  flex-shrink:0;
+  background:var(--slate);
+  color:var(--mute);
+  padding:2rem 0 2.25rem;
+  font-size:1rem;
+}
+.foot-grid{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 3rem;align-items:baseline}
+.foot p{margin:0}
+.credit{font-weight:500;font-size:1.125rem}
+.credit a{color:var(--cloud);text-decoration:underline;text-decoration-color:var(--ice);text-underline-offset:.3em}
+.credit{color:var(--cloud);white-space:nowrap;font-size:clamp(.9375rem,4vw,1.125rem)}
+.credit a.btuff-company{display:inline-flex;align-items:center;gap:.3em;text-decoration:none;border-bottom:1px solid var(--ice);padding-bottom:1px}
+.credit a.btuff-company:hover{border-bottom-color:var(--cloud)}
+.credit a.btuff-company:focus-visible{outline:2px solid var(--ice);outline-offset:4px;border-radius:2px}
+.credit .btuff-company img{display:block;height:.6em;width:auto}
+.legal{max-width:36rem;font-size:.9375rem}
+.credit .copy{font:inherit;color:inherit;letter-spacing:inherit;white-space:nowrap}
+@media (max-width:640px){.credit{white-space:normal}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+
+/* Waitlist form. Palette, type, and footer stay with the coming-soon page. */
+.signup{
+  width:min(26.5rem,100%);
+  margin:clamp(2rem,5vh,3.25rem) auto 0;
+  text-align:left;
+}
+.signup h2{
+  margin:0;
+  font-size:clamp(1.5rem,3.2vw,1.875rem);
+  font-weight:650;
+  letter-spacing:-.02em;
+  line-height:1.15;
+  color:var(--cream);
+}
+.invite,
+.noscript{
+  margin:.75rem 0 0;
+  color:var(--mute);
+  font-size:1.0625rem;
+  text-wrap:pretty;
+}
+.noscript{
+  margin:1rem 0;
+  padding:.85rem 1rem;
+  border:1px solid #3A4E5C;
+  color:var(--cream);
+}
+.signup form{margin:1.5rem 0 0}
+.field{margin:0 0 1.15rem}
+.field label{
+  display:block;
+  font-weight:550;
+  font-size:.9375rem;
+  margin:0 0 .4rem;
+  color:var(--cream);
+}
+.req{font-weight:400;color:var(--mute)}
+.hint{
+  margin:.35rem 0 0;
+  font-size:.8125rem;
+  line-height:1.4;
+  color:var(--mute);
+  font-weight:400;
+}
+.field-error{
+  margin:.35rem 0 0;
+  font-size:.8125rem;
+  line-height:1.4;
+  color:#F4B4B4;
+  min-height:0;
+}
+.field-error:empty{display:none}
+input[type=email],
+input[type=text],
+select{
+  width:100%;
+  margin:0;
+  appearance:none;
+  -webkit-appearance:none;
+  background:var(--slate);
+  color:var(--cream);
+  border:1px solid #4A5A66;
+  border-radius:2px;
+  padding:.7rem .85rem;
+  font-family:inherit;
+  font-size:1rem;
+  line-height:1.35;
+  box-shadow:none;
+}
+select{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%23E6E8EB' stroke-width='1.6' stroke-linecap='square'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right .85rem center;
+  background-size:12px 8px;
+  padding-right:2.4rem;
+}
+input::placeholder{color:#8A97A3;opacity:1}
+input:hover,
+select:hover{border-color:#6A7A86}
+input:focus,
+select:focus,
+input:focus-visible,
+select:focus-visible{
+  outline:3px solid var(--ball);
+  outline-offset:2px;
+  border-color:var(--ball);
+}
+.field.is-invalid input,
+.field.is-invalid select{border-color:#F4B4B4}
+.hp{
+  position:absolute;
+  left:-9999px;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+}
+.actions{margin-top:1.6rem}
+.submit{
+  display:block;
+  width:100%;
+  margin:0;
+  border:0;
+  border-radius:2px;
+  background:var(--ball);
+  color:var(--ink);
+  font-family:inherit;
+  font-size:1.125rem;
+  font-weight:650;
+  letter-spacing:-.01em;
+  line-height:1.2;
+  padding:.9rem 1.25rem;
+  cursor:pointer;
+}
+.submit:hover{background:#E0F046}
+.submit:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+.submit:disabled{opacity:.55;cursor:not-allowed}
+.privacy{
+  margin:1rem 0 0;
+  font-size:.8125rem;
+  line-height:1.5;
+  color:var(--mute);
+  text-wrap:pretty;
+}
+.privacy a,
+.confirm a,
+.alert a,
+.year a,
+.noscript a{
+  color:var(--cloud);
+  text-decoration:underline;
+  text-decoration-color:var(--ice);
+  text-underline-offset:.2em;
+}
+.privacy a:hover,
+.confirm a:hover,
+.alert a:hover,
+.year a:hover{text-decoration-color:var(--cloud)}
+.confirm{
+  margin:1.25rem 0 0;
+  padding:0;
+}
+.confirm h2{color:var(--ball)}
+.confirm p{
+  margin:.75rem 0 0;
+  color:var(--cream);
+  font-size:1.0625rem;
+  text-wrap:pretty;
+}
+.confirm .confirm-note{color:var(--mute);font-size:.9375rem}
+.alert{
+  margin:1.25rem 0 0;
+  padding:.85rem 1rem;
+  border:1px solid #F4B4B4;
+  color:var(--cream);
+  font-size:1rem;
+}
+.alert p{margin:0}
+@media (prefers-reduced-motion:reduce){
+  .submit{transition:none}
+}
+
+@media (min-width: 800px) and (min-height: 900px){
+  .stage{padding:2.25rem 1.5rem 2rem}
+  .logo{width:min(28rem,72vw)}
+  h1{margin-top:1.25rem}
+  .signup{margin-top:1.75rem}
+  .field{margin-bottom:1rem}
+}
