@@ -1,7 +1,6 @@
-/* Waitlist form settings. The endpoint is a single value: the Google Apps
-   Script web app URL, once it is deployed. Leave it empty until then.
-   An empty endpoint means the form shows the confirmation and does not send. */
+/* Waitlist form settings. The endpoint is the Google Apps Script web app
+   that appends sign-ups to the private PMatch waitlist sheet. */
 window.PMATCH_WAITLIST = {
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbwv4XXV00aHCAP_VNHCrJWbrMsyGnzrjgRAHO9Gmpubv4UWlmTTCH2MXuTmB4dK0RHdpw/exec",
   fallbackEmail: "info@pmatch.net"
 };
